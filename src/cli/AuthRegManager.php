@@ -36,7 +36,10 @@ final class AuthRegManager {
                 $this->printer->printText($this->lang->t("user.username_exist"));
                 continue;
             }
-            return $this->ui->collectUserData();
+
+            $user = $this->ui->collectUserData();
+            $this->userStorage->saveUser($user);
+            return $user;
         }
     }
     public function authentification(): null|User {
@@ -53,7 +56,10 @@ final class AuthRegManager {
             $this->printer->printText($this->lang->t("auth.welcome_back"));
             $password = $this->ui->collectPassword();
             $realPassword = $user->getPassword();
-            if (password_verify($password, $realPassword)) {return $user;}
+            if (password_verify($password, $realPassword)) {
+                $this->userStorage->saveUser($user);
+                return $user;
+            }
             
             $this->printer->printText($this->lang->t("auth.invalid_password"));
         }

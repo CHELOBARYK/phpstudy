@@ -15,19 +15,10 @@ class Dashboard {
     public function __construct(
         private ConsolePrinter $printer,
         private Cat $cat,
-        private Menu $menu,
         private MenuRender $menuRender
     ){
     }
-
-    /*
     
-    - takes cat img
-    - takes menu as strings array
-    - takes cats stats
-    
-    - renders it all
-    */
     public function render(Menu $menu, Cat $cat) {
     
         $rightpanel= CatArt::get($cat);
