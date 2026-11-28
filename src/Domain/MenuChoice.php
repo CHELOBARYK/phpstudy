@@ -1,6 +1,5 @@
 <?php
-
-namespace App\cli;
+namespace App\Domain;
 
 enum MenuChoice {
 
@@ -20,5 +19,3 @@ enum MenuChoice {
     case ToMainMenu;
     case Achievements;
 }
-
-?>

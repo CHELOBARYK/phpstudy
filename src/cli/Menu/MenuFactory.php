@@ -1,15 +1,12 @@
 <?php
-namespace App\Cli;
+namespace App\Cli\Menu;
 
-use App\cli\MenuChoice;
-use App\cli\Menu;
+use App\Domain\MenuChoice;
+use App\Cli\Menu\Menu;
 use App\Infrastructure\Env;
 use App\Infrastructure\Translator;
 
 class MenuFactory {
-    /*
-        creates diff types of menu
-    */
     public function __construct(
         private Translator $lang
     ){}

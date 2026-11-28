@@ -5,8 +5,10 @@ use App\Cli\AuthRegManager;
 use App\Cli\consolePrinter;
 use App\Cli\Dashboard\Dashboard;
 use App\cli\Input;
-use App\cli\MenuChoice;
-use App\Cli\MenuFactory;
+use App\Domain\MenuChoice;
+use App\Cli\Menu\MenuFactory;
+use App\Cli\Menu\MenuRender;
+use App\Domain\Parser;
 use App\cli\UserInteraction;
 use App\Domain\Achievements\Achievement;
 use App\Domain\Achievements\AchievementsManager;
@@ -16,6 +18,14 @@ use App\Infrastructure\jsonCat;
 use App\Infrastructure\Translator;
 use App\Infrastructure\Env;
 use App\Infrastructure\UserStorage;
+
+/*
+    - connects all depenc
+    - creates all needed obj
+    - starts the game
+    - done
+*/
+
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
@@ -29,6 +39,7 @@ $input = new Input;
 $menuFactory = new MenuFactory($lang);
 $ui = new UserInteraction($printer, $lang, $catFabric, $userFactory, $input);
 $authManager = new AuthRegManager($userStorage,$ui, $printer, $lang);
+$parser = new Parser();
 
 $agreement = $ui->askYesNo($lang->t("create.perm.question"));
 if($agreement===false) {exit(0);}
@@ -46,6 +57,7 @@ while ($cat===null) {
 }
     $cat->attachObserver($achievements);
 
+    // basically under that we can cut everything out
 
     // menu creation
     $mainMenu = $menuFactory->createMainMenu();
@@ -76,14 +88,14 @@ while ($cat===null) {
     }
     // game cycle
     $game = true;
-    $dashboard = new Dashboard($printer, $cat, $currentMenu);
+    $dashboard = new Dashboard($printer, $cat, $currentMenu, new MenuRender($lang));
     while($game){
         $mainMenu->changeVisibility(12, $cat->isInBox());
         $saveFile->save($cat);
         $userStorage->saveUser($user);
         $printer->clearScreen();
         $dashboard->render($currentMenu, $cat);
-        $choice = $currentMenu->parseInputinChoice($input->inputText("> "));
+        $choice = $parser->parseChoice($currentMenu, $input->inputText("> "));
         $printer->clearScreen();
 
         if($choice["action"]===MenuChoice::DeleteCat and $ui->askYesNo($lang->t("menu.deletion"))) {

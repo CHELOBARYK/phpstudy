@@ -3,8 +3,9 @@ namespace App\Cli\Dashboard;
 
 use App\Cli\ConsolePrinter;
 use App\Domain\Cat;
-use App\cli\Menu;
-
+use App\Cli\Menu\Menu;
+use App\Cli\Menu\MenuRender;
+use App\Infrastructure\Translator;
 
 class Dashboard {
     
@@ -14,8 +15,10 @@ class Dashboard {
     public function __construct(
         private ConsolePrinter $printer,
         private Cat $cat,
-        private Menu $menu
-    ){}
+        private Menu $menu,
+        private MenuRender $menuRender
+    ){
+    }
 
     /*
     
@@ -32,7 +35,7 @@ class Dashboard {
         $rightpanel[] = "  ".$this->getBar($cat->getHappiness())." HAP";
         $rightpanel[] = "  ".$this->getBar($cat->getSaturation())." SAT";
 
-        $leftPanel= $menu->getLines(); //gives us arr with strings;
+        $leftPanel= $this->menuRender->getLines($menu); //gives us arr with strings;
 
         // top
         $top = "┌" . str_repeat("─", self::LEFT_WIDTH) . "┬" . str_repeat("─", self::RIGHT_WIDTH) . "┐";

@@ -1,8 +1,7 @@
 <?php
+namespace App\Cli\Menu;
 
-namespace App\cli;
-
-use App\Cli\MenuChoice;
+use App\Domain\MenuChoice;
 use App\Infrastructure\Translator;
 
 class Menu {
@@ -35,27 +34,6 @@ class Menu {
         return $this;
     }
 
-    function parseInputinChoice(string $input): array {
-        $userChoice = $this->choices[trim($input)] ?? ["action"=>null];
-
-        return $userChoice;
-    }
-
-    function getLines ():array {
-        $lines = [];
-
-        foreach ($this->choices as $id=>$item) {
-            if ($item["visible"]===false) {continue;}
-            if (is_array($item["label"])) {
-                $lines[] = " ".$id.". ".$this->t->t($item["label"]["key"], $item["label"]["params"]);
-                continue;
-            }
-            $lines[] = " ".$id.". ".$this->t->t($item["label"]);
-        }
-
-        return $lines;
-    }
-
     public function addHiddenChoice(string $label, string $action):self {
         if (isset($this->choices[$action])) {
             throw new \LogicException("Duplicate menu key:".$action);
@@ -64,18 +42,4 @@ class Menu {
         $this->choices[$action]=["label"=>$label, "action"=>$action, "visible"=>false];
         return $this;
     } 
-
-    public function deleteChoice(int $id): ?self {
-        if (!isset($this->choices[$id])) {return null;}
-
-        unset($this->choices[$id]);
-        return $this;
-    }
-
-
 }
-
-
-
-
-?>
