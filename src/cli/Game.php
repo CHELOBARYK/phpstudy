@@ -129,7 +129,7 @@ class Game {
 
     public function renderAchievements():void {
         $msgs = [];
-        if($this->user->getAchievements()===[]) {$this->printer->printTextAndWaitEnter("No Achievements"); return;}
+        if($this->user->getAchievements()===[]) {$this->printer->printTextAndWaitEnter($this->lang->t("menu.no_achievements")); return;}
         foreach ($this->user->getAchievements() as $achId) {
             $ach = $this->achievements->getAchievement($achId);
             $transAch=$this->lang->translateArr([["key"=>$ach["titleKey"],"params"=>[]], ["key"=>$ach["descKey"],"params"=>[]]]);

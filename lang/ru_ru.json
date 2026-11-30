@@ -33,6 +33,7 @@
     "menu.lang":"Язык",
     "menu.unbox":"Распаковать?",
     "menu.achievements":"Достижения",
+    "menu.no_achievements":"Нет достижений :(",
 
     "menu.choice.invalid": "Нет такой комманды",
     "menu.choice.continiue": "нажмите Enter, чтобы продолжить",

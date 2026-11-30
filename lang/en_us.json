@@ -33,6 +33,7 @@
     "menu.lang":"Language",
     "menu.unbox":"Unbox?",
     "menu.achievements":"Achievements",
+    "menu.no_achievements":"No achievements :(",
 
 
     "menu.choice.invalid": "No such command",
