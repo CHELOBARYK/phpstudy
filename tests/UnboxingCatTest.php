@@ -11,7 +11,7 @@ class UnboxingCatTest extends TestCase{
         $failedAttempts = 0;
 
         for ($i=0;$i<50; $i++) {
-            $cat = new Cat("alex","orange", 12);
+            $cat = new Cat("alex","orange", 12, 123);
             $cat->box();
             $cat->unbox();
 
@@ -26,7 +26,7 @@ class UnboxingCatTest extends TestCase{
     }
 
     public function test_unboxing_only_possible_when_in_box() {
-        $cat = new Cat("alex","orange", 12);
+        $cat = new Cat("alex","orange", 12, 123);
         $result = $cat->unbox();
 
         $this->assertEmpty($result, "Сработало хотя кот не в коробке");
