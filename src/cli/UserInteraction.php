@@ -38,7 +38,7 @@ class UserInteraction {
         $data = ["name"=>" ","age"=>1,"color"=>" ",];
 
         $errors = [
-            CatFabric::EMPTY_INPUT => ["msg"=>"create.empty_input", "fields"=>["name", "color", "age"]],
+            CatFabric::EMPTY_INPUT => ["msg"=>"create.cat.empty_input", "fields"=>["name", "color", "age"]],
             CatFabric::INVALID_AGE => ["msg"=>"create.valid_age", "fields"=>["age"]],
             CatFabric::INVALID_COLOR => ["msg"=>"create.valid_color", "fields"=>["color"]],
             CatFabric::INVALID_NAME => ["msg"=>"create.valid_name", "fields"=>["name"]],
@@ -73,9 +73,8 @@ class UserInteraction {
         return $newName;
     }
 
-    public function collectUserData() {
-        $result = UserFactory::EMPTY_INPUT;
-        $data = ["name"=>" ", "password"=>" ",];
+    public function collectUserData($data = ["username"=>" ", "password"=>" "]) {
+        $result = $this->userFactory->validate($data["username"], $data["password"]);
 
         $errors = [
             UserFactory::EMPTY_INPUT => ["msg"=>"create.empty_input", "fields"=>["username", "password"]],
@@ -93,10 +92,10 @@ class UserInteraction {
                 $data[$field] = $this->input->inputText($this->lang->t("create.ask.$field"));
             }
 
-            $result = $this->userFactory -> validate($data["name"], $data["password"]);
+            $result = $this->userFactory -> validate($data["username"], $data["password"]);
         }
 
-        return UserFactory::createUser($data["name"],$data["password"]);
+        return UserFactory::createUser($data["username"],$data["password"]);
     }
 
     public function collectUsername():string {

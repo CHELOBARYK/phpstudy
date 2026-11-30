@@ -37,7 +37,9 @@ final class AuthRegManager {
                 continue;
             }
 
-            $user = $this->ui->collectUserData();
+            $password =  $this->ui->collectPassword();
+            
+            $user = $this->ui->collectUserData(["username"=>$username, "password"=>$password]);
             $this->userStorage->saveUser($user);
             return $user;
         }
@@ -53,7 +55,7 @@ final class AuthRegManager {
                 return $this->start();
             }
 
-            $this->printer->printText($this->lang->t("auth.welcome_back"));
+            $this->printer->printText($this->lang->t("auth.welcome_back", ["name"=>$username]));
             $password = $this->ui->collectPassword();
             $realPassword = $user->getPassword();
             if (password_verify($password, $realPassword)) {
