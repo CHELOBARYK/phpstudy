@@ -87,6 +87,7 @@ class Game {
                 $this->userStorage->saveUser($this->user);
                 exit(0);
             case MenuChoice::DeleteCat:
+                if ($this->ui->askYesNo($this->lang->t("menu.deletion"))===false) {return true;}
                 $this->saveFile->delete();
                 $this->printer->printText($this->lang->t("cat.deletion.warning"));
                 exit(0);
