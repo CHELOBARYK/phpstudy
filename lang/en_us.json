@@ -1,7 +1,7 @@
 {
     "_meta.name":"English",
     "_meta.locale":"en_us",
-    "game.title":"===CATS== ",
+    "game.title":"===CATS===",
     "create.perm.question":"Do you agree on personal data procession?(Y/N): ",
     "create.empty_input":"Fill all fields\n",
     "create.ask.name":"Name: ",
@@ -11,14 +11,17 @@
     "create.valid_name":"Input valid name\n",
     "create.valid_color":"Input valid color\n",
     "create.new_name":"Input new name\n",
+    "create.cat.empty_input":"Enter your cat data:",
 
     "user.reg_auth":"Do you have an account?: ",
     "create.valid_password":"Enter valid password: ",
     "create.valid_username":"Enter valid username: ",
     "create.ask.username":"Username: ",
     "create.ask.password":"Password(4+ symbols): ",
-    "reg.ask.username":"Enter Username (\"EXIT\" to go back): ",
+    "reg.ask.username":"Enter Username(\"EXIT\" to go back): ",
     "reg.ask.password":"Enter Password: ",
+    "auth.welcome_back":"=Welcome back {name}=",
+    "user.username_exist":"=This username is taken=",
 
     "menu.back":"To the main menu",
     "menu.exit":"Exit",
@@ -30,6 +33,7 @@
     "menu.lang":"Language",
     "menu.unbox":"Unbox?",
     "menu.achievements":"Achievements",
+
 
     "menu.choice.invalid": "No such command",
     "menu.choice.continiue": "Press Enter to continiue",
