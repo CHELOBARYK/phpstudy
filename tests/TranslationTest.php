@@ -21,7 +21,7 @@ class TranslationTest extends TestCase{
         $missingEN = array_diff(array_keys($rus), array_keys($eng));
 
         $this->assertEmpty($missingEN, "Missing keys in EN_US".implode(", ", $missingEN));
-        $this->assertEmpty($missingEN, "Missing keys in RU_RU".implode(", ", $missingRU));
+        $this->assertEmpty($missingRU, "Missing keys in RU_RU".implode(", ", $missingRU));
         
     }
 }
