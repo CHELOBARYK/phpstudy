@@ -17,6 +17,7 @@ use App\Infrastructure\jsonCat;
 use App\Infrastructure\Translator;
 use App\Infrastructure\Env;
 use App\Infrastructure\UserStorage;
+use App\Infrastructure\LanguageStorage;
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
@@ -43,7 +44,7 @@ $lang->setLanguage($user->getLang());
 
 $cat=$catSaveFile->load();
 $mainMenu = $menuFactory->createMainMenu();
-$avaivableLangs = $lang->loadLanguages();
+$avaivableLangs = LanguageStorage::loadLanguages();
 
 
 while ($cat===null) {

@@ -58,21 +58,4 @@ class Translator {
     
         return $translatedArr;
     }
-
-    public function loadLanguages(): array {
-        $languagesFiles = [];
-        $languages = [];
-
-        // [ru_ru.json etc]
-
-        $languagesFiles = array_diff(scandir($this->langFilepath."/"), [".",".."]);
-
-        foreach($languagesFiles as $language) {
-            $file = $this->langFilepath."/".$language;
-            $data = json_decode(file_get_contents($file),1) ?? ["_meta.name"=>null, "_meta.locale"=>null];
-
-            $languages[] = ["name"=>$data["_meta.name"], "locale"=>$data["_meta.locale"]];
-        }
-        return $languages;
-    }
 }
