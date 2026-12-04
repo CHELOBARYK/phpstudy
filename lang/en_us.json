@@ -12,6 +12,7 @@
     "create.valid_color":"Input valid color\n",
     "create.new_name":"Input new name\n",
     "create.cat.empty_input":"Enter your cat data:",
+    "auth.error.reg":"An error occured. create an account again",
 
     "user.reg_auth":"Do you have an account?: ",
     "create.valid_password":"Enter valid password: ",
@@ -116,7 +117,7 @@
     "cat.achievement.title.ressurected":"Necromancer",
     "cat.achievement.desc.ressurected":"Ressurect your cat",
     
-    "cat.achievement.title.manyCats":"Catlover",
-    "cat.achievement.desc.manyCats":"Get alot of cats"
+    "cat.achievement.title.many_cats":"Catlover",
+    "cat.achievement.desc.many_cats":"Get alot of cats"
     
 }

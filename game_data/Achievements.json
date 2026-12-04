@@ -1,0 +1,27 @@
+{
+    "boxed":{
+        "titleKey":"cat.achievement.title.boxed",
+        "descKey":"cat.achievement.desc.boxed",
+        "icon": "[ ]"
+    },
+    "died":{
+        "titleKey":"cat.achievement.title.died",
+        "descKey":"cat.achievement.desc.died",
+        "icon": "x.x"
+    },
+    "unboxed":{
+        "titleKey":"cat.achievement.title.unboxed",
+        "descKey":"cat.achievement.desc.unboxed",
+        "icon": "<3"
+    },
+    "resurrected":{
+        "titleKey":"cat.achievement.title.ressurected",
+        "descKey":"cat.achievement.desc.ressurected",
+        "icon": "<3"
+    },
+    "many_cats":{
+        "titleKey":"cat.achievement.title.many_cats",
+        "descKey":"cat.achievement.desc.many_cats",
+        "icon": "<3"
+    }
+}

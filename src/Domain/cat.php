@@ -2,7 +2,7 @@
 namespace App\Domain;
 
 use App\Domain\Achievements\CatEvents;
-use App\Domain\Achievements\CatObserverInterface;
+use App\Domain\Achievements\ObserverInterface;
 use App\Domain\states\AliveState;
 use App\domain\states\BoxState;
 use App\Domain\states\DeadState;
@@ -81,13 +81,13 @@ class Cat {
     public function unbox():array { return $this->state->unbox($this);}
     public function resurrect():array {return $this->state->ressurect($this);}
 
-    public function attachObserver(CatObserverInterface $observer) {
+    public function attachObserver(ObserverInterface $observer) {
         $this->observers[] = $observer;
     }
 
     public function notifyObservers(CatEvents $event) {
         foreach ($this->observers as $observer) {
-            $observer->update($event, $this);
+            $observer->update($event->value, $this);
         }
     }
 

@@ -12,7 +12,8 @@
     "create.valid_color":"Введите корректное цвет\n",
     "create.new_name":"Введите новое имя\n",
     "create.cat.empty_input":"Введите данные котика: ",
-
+    
+    "auth.error.reg":"Возникла ошибка, создайте аккаунт снова",
     "user.reg_auth":"У вас уже есть аккаунт?: ",
     "create.valid_password":"Введите валидный пароль",
     "create.valid_username":"Введите валидный никнейм",
@@ -112,8 +113,6 @@
     "cat.achievement.title.ressurected":"Некромансер",
     "cat.achievement.desc.ressurected":"Воскресите котика с помощью заклинания",
     
-    "cat.achievement.title.manyCats":"Кошатник",
-    "cat.achievement.desc.manyCats":"Заведите много котиков"
-    
-
+    "cat.achievement.title.many_cats":"Кошатник",
+    "cat.achievement.desc.many_cats":"Заведите много котиков"
 }

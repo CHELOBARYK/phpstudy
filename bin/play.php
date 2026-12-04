@@ -13,6 +13,7 @@ use App\cli\UserInteraction;
 use App\Domain\Achievements\AchievementsManager;
 use App\Domain\catFabric;
 use App\Domain\UserFactory;
+use App\Infrastructure\AchievementStorage;
 use App\Infrastructure\jsonCat;
 use App\Infrastructure\Translator;
 use App\Infrastructure\Env;
@@ -38,7 +39,8 @@ $agreement = $ui->askYesNo($lang->t("create.perm.question"));
 if($agreement===false) {exit(0);}
 $user = $authManager->start();
 
-$achievements = new AchievementsManager($user);
+$allAchievements = new AchievementStorage(__DIR__."../../game_data/Achievements.json")->loadAllAchievements();
+$achievements = new AchievementsManager($user, $allAchievements);
 $catSaveFile = new jsonCat(__DIR__."../../storage/", $user->getId());
 $lang->setLanguage($user->getLang());
 
